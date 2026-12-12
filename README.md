@@ -1,6 +1,7 @@
 # Peta Pemikiran Filsafat Teknologi
 
 [![tests](https://github.com/badaruddin-arete/peta-filsafat-teknologi/actions/workflows/tests.yml/badge.svg)](https://github.com/badaruddin-arete/peta-filsafat-teknologi/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25115927.svg)](https://doi.org/10.5281/zenodo.25115927)
 [![pages](https://github.com/badaruddin-arete/peta-filsafat-teknologi/actions/workflows/pages.yml/badge.svg)](https://github.com/badaruddin-arete/peta-filsafat-teknologi/actions/workflows/pages.yml)
 
 **Antarmuka Interaktif (GitHub Pages):** https://badaruddin-arete.github.io/peta-filsafat-teknologi/
