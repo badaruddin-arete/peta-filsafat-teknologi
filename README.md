@@ -5,6 +5,8 @@
 
 **Antarmuka Interaktif (GitHub Pages):** https://badaruddin-arete.github.io/peta-filsafat-teknologi/
 
+**Dokumentasi Kurasi (Notion):** https://salt-pisces-192.notion.site/Peta-Pemikiran-Filsafat-Teknologi-Kartografi-Relasi-Pemikir-Pertanyaan-Epistemologis-dan-Garis-Wa-41395901f671812aa44ce8cdad5463d4
+
 Kartografi interaktif hubungan antarpemikir filsafat teknologi, dari akar klasik (Aristoteles, Plato, Bacon) sampai teori adopsi teknologi dalam manajemen (Rogers, Davis). **Setiap hubungan dan setiap posisi wajib bersumber** dan dapat diperiksa melalui tautan.
 
 Tiga lensa pembacaan:
