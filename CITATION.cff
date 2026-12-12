@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Jika perangkat lunak atau data ini digunakan, sitasi mengikuti metadata berikut."
+type: software
+title: "Peta Pemikiran Filsafat Teknologi: Kartografi Relasi Pemikir, Pertanyaan Epistemologis, dan Garis Waktu Karya Rujukan"
+authors:
+  - family-names: "Badaruddin"
+    given-names: "M."
+version: "1.0.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/badaruddin-arete/peta-filsafat-teknologi"
+url: "https://badaruddin-arete.github.io/peta-filsafat-teknologi/"
+license: MIT
+abstract: "Peta interaktif relasi antar pemikir filsafat teknologi, posisi pada pertanyaan epistemologis, dan garis waktu karya rujukan, dengan sumber yang dapat diperiksa dan validator data."
+keywords:
+  - "filsafat teknologi"
+  - "epistemologi"
+  - "visualisasi pengetahuan"
+  - "open science"

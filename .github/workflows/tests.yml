@@ -1,0 +1,49 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  data:
+    name: validasi data (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - run: pip install -r tools/requirements.txt
+      - run: python -m pytest -q
+        working-directory: tools
+
+  web:
+    name: antarmuka (uji dan build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build
+        env:
+          VITE_BASE_PATH: /peta-filsafat-teknologi/
+      - name: Periksa berkas wajib
+        run: |
+          for berkas in \
+            CITATION.cff \
+            codemeta.json \
+            LICENSE-CONTENT \
+            docs/arsitektur-validasi-peta.png \
+            docs/distribusi-posisi-epistemologis.png \
+            dist/client/index.html \
+            dist/client/404.html
+          do
+            test -s "$berkas" || { echo "Berkas tidak ditemukan: $berkas"; exit 1; }
+          done
