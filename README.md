@@ -64,6 +64,8 @@ Diagram statis beresolusi 240 DPI:
 - [Arsitektur data dan aturan validasi](docs/arsitektur-validasi-peta.png)
 - [Distribusi posisi epistemologis](docs/distribusi-posisi-epistemologis.png)
 
+Audit data berbasis angka, termasuk daftar rekomendasi perbaikan, ada di [docs/laporan.md](docs/laporan.md).
+
 ## Prinsip data
 
 Kesalahan atribusi ("A memengaruhi B" tanpa dasar) merupakan kegagalan terburuk bagi peta semacam ini. Karena itu, aturan berikut ditegakkan oleh kode.
@@ -93,6 +95,50 @@ pip install -r requirements.txt -r requirements-diagram.txt
 python diagram.py
 ```
 
+## Keputusan desain
+
+| Keputusan | Alasan |
+| --- | --- |
+| Data disimpan sebagai dua berkas JSON (33 KB), bukan basis data | Setiap baris dapat dibaca, dibandingkan, dan diperiksa pembaca tanpa alat tambahan. |
+| Setiap relasi dan posisi wajib bersumber; yang berstatus `terverifikasi` wajib memuat URL | Kesalahan atribusi ("A memengaruhi B" tanpa dasar) adalah kegagalan terburuk bagi peta semacam ini. |
+| Relasi tekstual dipisahkan dari relasi tematik, dan posisi tekstual dari tafsiran | Pembaca dapat melihat mana yang bersumber dan mana kesimpulan penyusun. |
+| Relasi tematik dan posisi tafsiran wajib memuat kolom `alasan` | Tafsiran harus dapat dibantah, jadi dasarnya harus tertulis. |
+| Relasi tematik digambar putus-putus; warna sienna menandai kritik dan tafsiran penyusun | Perbedaan jenis klaim terbaca tanpa membuka panel. |
+| Validator ditulis terpisah dalam Python (Pydantic) di `tools/`, di luar antarmuka | Data diperiksa tanpa menjalankan antarmuka, dan CI menolak data cacat sebelum terbit. |
+| Pytest menguji dua arah: data asli harus lolos, data cacat harus ditolak | Aturan yang tidak pernah terlihat menolak sesuatu belum terbukti bekerja. |
+| Tahun pada peta adalah tahun karya rujukan; tahun sebelum 1000 wajib ditandai perkiraan | Mencegah ketepatan palsu dan salah baca tahun hidup. |
+| Relasi anakronistik ditolak (karya mengkritik karya yang terbit sesudahnya) | Menangkap salah arah atribusi secara otomatis. |
+| Kutipan dibatasi 200 karakter oleh validator (kutipan terpanjang saat ini 128) dan memakai bahasa asli sumber | Kutipan berfungsi sebagai rujukan, bukan salinan; terjemahan tidak menggeser makna. |
+| Setiap pertanyaan wajib memuat sedikitnya dua sikap, dan pandangan pembanding boleh mewakili sikap yang tidak punya wakil di peta | Satu sisi tidak tampil sendirian. Akibatnya, sisi lawan bisa hanya berupa satu pembanding (lihat Hasil dan temuan). |
+| Tiga lensa (tradisi, pertanyaan, garis waktu) membaca data yang sama | Satu kurasi dapat dibaca dari tiga arah tanpa menggandakan data. |
+| Graf digantikan daftar pada layar sempit (batas 768 piksel) | Graf interaktif sulit dipakai pada ponsel. |
+| Antarmuka dibangun statis (prerender), dengan `404.html` berupa salinan `index.html` | Dapat disajikan GitHub Pages tanpa server, dan tautan langsung tetap memuat aplikasi. |
+| Peta sengaja kecil: 12 pemikir | Setiap simpul dapat diperiksa satu per satu. Harganya cakupan sempit (lihat Keterbatasan). |
+
+## Hasil dan temuan
+
+Angka berikut dihitung dari `src/data/peta.json` dan `src/data/pertanyaan.json`. Rinciannya, termasuk daftar entri yang bersangkutan dan rekomendasi perbaikan, ada di [docs/laporan.md](docs/laporan.md).
+
+| Hal | Hasil |
+| --- | --- |
+| Pemikir dan kelompok tradisi | 12 pemikir dalam 6 kelompok (terbesar 3 pemikir, terkecil 1) |
+| Relasi | 14: 11 tekstual dan 3 tematik; 8 menghubungkan kelompok berbeda |
+| Pertanyaan dan posisi | 6 pertanyaan, 18 posisi (13 tekstual, 5 tafsiran), 2 pandangan pembanding |
+| Posisi tekstual berkutipan | 8 dari 13 (Latour, Verbeek, Ihde, Rogers, dan Davis belum) |
+| Kemunculan sumber | 45 pada 14 URL unik: 17 primer (38%), 28 sekunder (62%) |
+| Relasi dan posisi tanpa satu pun sumber primer | 17 dari 32 (53%) |
+| Uji | 32 uji pytest dan 11 uji vitest |
+
+Temuan utama:
+
+- **Sumber primer belum menjadi pijakan utama.** Lebih dari separuh relasi dan posisi bersandar pada ensiklopedia, ulasan, atau deskripsi penerbit. Kutipan Bacon pun diambil dari Stanford Encyclopedia of Philosophy, bukan dari teks *Novum Organum*, sehingga hanya 7 dari 13 posisi tekstual yang berkutipan langsung dari teks pemikirnya.
+- **Cakupan satu tradisi.** Seluruh 12 pemikir berasal dari tradisi Eropa dan Amerika Utara. Klasik dan fenomenologi memuat separuh simpul, sedangkan Jejaring Relasional dan Filsafat Informasi masing-masing satu.
+- **Satu pemikir menjadi pusat.** Heidegger terlibat dalam 6 dari 14 relasi (43%), sedangkan enam pemikir lain masing-masing hanya dalam satu relasi.
+- **Celah waktu.** Tidak ada karya rujukan antara 1620 dan 1954 (334 tahun), dan tidak ada yang terbit sesudah 2014.
+- **Pertanyaan netralitas satu sisi.** Keempat posisi di peta menyatakan teknologi tidak netral. Sisi lawan hanya hadir lewat satu pembanding (Joseph Pitt, menurut SEP) yang tidak punya simpul di peta.
+
+Validator memastikan data lengkap dan konsisten. Ia tidak membuka tautan sumber dan tidak menilai kebenaran tafsiran.
+
 ## Menjalankan antarmuka
 
 Diperlukan [Bun](https://bun.sh) dan Node.js 22.12 atau lebih baru.
@@ -108,11 +154,32 @@ Untuk GitHub Pages, variabel `VITE_BASE_PATH` diisi `/peta-filsafat-teknologi/` 
 
 ## Keterbatasan
 
-- Posisi berkategori tafsiran (5 dari 18) merupakan kesimpulan penyusun dan dapat diperdebatkan. Alasannya dicantumkan pada setiap posisi.
-- Peta ini **sengaja dibuat kecil** dan tidak mewakili seluruh filsafat teknologi. Banyak tokoh penting tidak tercantum, dan pemilihan simpul merupakan keputusan penyusun.
-- Relasi tematik adalah tafsiran yang perlu dinilai secara mandiri oleh pembaca.
+**Tafsiran.**
+
+- 5 dari 18 posisi dan 3 dari 14 relasi merupakan kesimpulan penyusun dan dapat diperdebatkan. Alasannya dicantumkan pada setiap entri, tetapi belum diuji oleh pembaca lain.
+- Relasi tematik bukan klaim pewarisan sejarah. Pembaca perlu menilainya secara mandiri.
+
+**Sumber.**
+
+- 28 dari 45 kemunculan sumber bersifat sekunder (Stanford Encyclopedia of Philosophy, Britannica, ulasan, deskripsi penerbit, halaman katalog). 17 dari 32 relasi dan posisi tidak memiliki satu pun sumber primer, sehingga peta ini tidak menggantikan pembacaan teks asli.
+- Status `terverifikasi` berarti halaman sumber dibuka dan dicocokkan oleh penyusun. Itu bukan telaah pihak lain, dan validator tidak membuka tautan untuk memeriksa bahwa halaman masih ada atau memuat klaim yang dimaksud.
+- 5 dari 13 posisi tekstual belum berkutipan. Pada 4 posisi, nomor halaman sumber ditandai perkiraan.
+- Kutipan berbahasa Inggris (terjemahan Lovitt untuk Heidegger, Jowett untuk Plato, Hardie & Gaye untuk Aristoteles); belum ada padanan Indonesia.
+
+**Cakupan.**
+
+- Peta ini **sengaja dibuat kecil**: 12 pemikir dalam 6 kelompok. Seluruhnya berasal dari tradisi Eropa dan Amerika Utara, sehingga peta ini tidak mewakili filsafat teknologi secara umum, apalagi tradisi Islam, Asia, Afrika, atau Nusantara. Pemilihan simpul merupakan keputusan penyusun.
+- Dua kelompok memuat satu pemikir saja, dan tidak ada karya rujukan antara 1620 dan 1954 maupun sesudah 2014.
+- Heidegger terlibat dalam 43% relasi. Jumlah relasi mencerminkan pilihan penyusun menarik garis, bukan bobot pemikir.
+- Pada pertanyaan netralitas, keempat posisi di peta berada pada satu sisi; sisi lawan hanya berupa satu pandangan pembanding.
+- Tiga pemikir (Heidegger, Feenberg, Verbeek) dipetakan pada tiga pertanyaan, sembilan lainnya hanya pada satu. Satu posisi per pemikir per pertanyaan menyederhanakan pemikiran yang berubah dan berlapis.
 - Ringkasan setiap pemikir hanya satu kalimat dan menyederhanakan banyak hal. Karya asli tetap menjadi rujukan utama.
+
+**Proses.**
+
 - Peta ini belum melalui telaah sejawat.
+- Angka pada bagian Hasil dan temuan serta di `docs/laporan.md` ditulis tangan dari data rilis 1.0.0; belum ada program yang membangkitkannya, jadi angka dapat menyimpang bila data berubah.
+- Berkas data masih berlabel versi 0.3 (`peta.json`) dan 0.1 (`pertanyaan.json`).
 
 ## Lisensi
 
