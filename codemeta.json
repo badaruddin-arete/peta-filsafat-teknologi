@@ -3,13 +3,31 @@
   "@type": "SoftwareSourceCode",
   "name": "Peta Pemikiran Filsafat Teknologi: Kartografi Relasi Pemikir, Pertanyaan Epistemologis, dan Garis Waktu Karya Rujukan",
   "description": "Peta interaktif relasi antar pemikir filsafat teknologi, posisi pada pertanyaan epistemologis, dan garis waktu karya rujukan, dengan sumber yang dapat diperiksa dan validator data.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "datePublished": "2026-12-12",
-  "author": [{ "@type": "Person", "givenName": "M.", "familyName": "Badaruddin" }],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "M.",
+      "familyName": "Badaruddin"
+    }
+  ],
   "codeRepository": "https://github.com/badaruddin-arete/peta-filsafat-teknologi",
   "url": "https://badaruddin-arete.github.io/peta-filsafat-teknologi/",
-  "license": ["https://spdx.org/licenses/MIT", "https://spdx.org/licenses/CC-BY-4.0"],
-  "programmingLanguage": ["TypeScript", "Python"],
-  "keywords": ["filsafat teknologi", "epistemologi", "visualisasi pengetahuan", "open science"],
-  "inLanguage": "id"
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "programmingLanguage": [
+    "TypeScript",
+    "Python"
+  ],
+  "keywords": [
+    "filsafat teknologi",
+    "epistemologi",
+    "visualisasi pengetahuan",
+    "open science"
+  ],
+  "inLanguage": "id",
+  "dateModified": "2026-12-17"
 }

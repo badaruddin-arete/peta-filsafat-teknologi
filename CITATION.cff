@@ -5,9 +5,9 @@ title: "Peta Pemikiran Filsafat Teknologi: Kartografi Relasi Pemikir, Pertanyaan
 authors:
   - family-names: "Badaruddin"
     given-names: "M."
-version: "1.0.0"
+version: "1.1.0"
 doi: 10.5281/zenodo.25115927
-date-released: "2026-12-12"
+date-released: "2026-12-17"
 repository-code: "https://github.com/badaruddin-arete/peta-filsafat-teknologi"
 url: "https://badaruddin-arete.github.io/peta-filsafat-teknologi/"
 license: MIT
